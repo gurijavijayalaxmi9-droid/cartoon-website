@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SunnyPaws — Whimsical Cartoon World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Decorative Floating Sky Elements -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="sun-moon" id="sunMoon" title="Toggle Day / Night">
+      <svg viewBox="0 0 120 120" class="celestial-svg">
+        <!-- Sun -->
+        <g class="sun-group">
+          <circle cx="60" cy="60" r="34" fill="#FFD166" stroke="#1E1B4B" stroke-width="4" />
+          <g stroke="#1E1B4B" stroke-width="4" stroke-linecap="round">
+            <line x1="60" y1="8" x2="60" y2="18" />
+            <line x1="60" y1="102" x2="60" y2="112" />
+            <line x1="8" y1="60" x2="18" y2="60" />
+            <line x1="102" y1="60" x2="112" y2="60" />
+            <line x1="23" y1="23" x2="30" y2="30" />
+            <line x1="90" y1="90" x2="97" y2="97" />
+            <line x1="97" y1="23" x2="90" y2="30" />
+            <line x1="30" y1="90" x2="23" y2="97" />
+          </g>
+          <circle cx="49" cy="56" r="3.5" fill="#1E1B4B" />
+          <circle cx="71" cy="56" r="3.5" fill="#1E1B4B" />
+          <circle cx="43" cy="63" r="4" fill="#FF8FA3" opacity="0.7" />
+          <circle cx="77" cy="63" r="4" fill="#FF8FA3" opacity="0.7" />
+          <path d="M51 67 Q60 75 69 67" fill="none" stroke="#1E1B4B" stroke-width="3.5" stroke-linecap="round" />
+        </g>
+        <!-- Moon -->
+        <g class="moon-group">
+          <path
+            d="M78 26 A34 34 0 1 0 96 84 A26 26 0 1 1 78 26 Z"
+            fill="#FDE68A"
+            stroke="#1E1B4B"
+            stroke-width="4"
+            stroke-linejoin="round"
+          />
+          <circle cx="52" cy="58" r="3" fill="#1E1B4B" />
+          <path d="M50 68 Q57 73 64 68" fill="none" stroke="#1E1B4B" stroke-width="3" stroke-linecap="round" />
+        </g>
+      </svg>
+    </div>
+
+    <svg class="cloud cloud-1" viewBox="0 0 180 90">
+      <path
+        d="M35 72 H145 A22 22 0 0 0 148 30 A30 30 0 0 0 92 22 A26 26 0 0 0 42 32 A20 20 0 0 0 35 72 Z"
+        fill="var(--cloud-fill)"
+        stroke="#1E1B4B"
+        stroke-width="4"
+        stroke-linejoin="round"
+      />
+    </svg>
+    <svg class="cloud cloud-2" viewBox="0 0 180 90">
+      <path
+        d="M35 72 H145 A22 22 0 0 0 148 30 A30 30 0 0 0 92 22 A26 26 0 0 0 42 32 A20 20 0 0 0 35 72 Z"
+        fill="var(--cloud-fill)"
+        stroke="#1E1B4B"
+        stroke-width="4"
+        stroke-linejoin="round"
+      />
+    </svg>
+    <div class="stars-layer">
+      <span class="star" style="top: 10%; left: 12%">✦</span>
+      <span class="star" style="top: 18%; left: 45%">★</span>
+      <span class="star" style="top: 8%; left: 72%">✦</span>
+      <span class="star" style="top: 26%; left: 86%">★</span>
+      <span class="star" style="top: 32%; left: 22%">✦</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Primary">
+      <a href="#top" class="brand">
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="34" height="34">
+            <polygon points="10,18 16,5 23,15" fill="#FF7B54" stroke="#1E1B4B" stroke-width="3" stroke-linejoin="round" />
+            <polygon points="38,18 32,5 25,15" fill="#FF7B54" stroke="#1E1B4B" stroke-width="3" stroke-linejoin="round" />
+            <circle cx="24" cy="26" r="15" fill="#FF9F68" stroke="#1E1B4B" stroke-width="3" />
+            <ellipse cx="24" cy="31" rx="9" ry="7" fill="#FFF4E6" />
+            <circle cx="19" cy="24" r="2.3" fill="#1E1B4B" />
+            <circle cx="29" cy="24" r="2.3" fill="#1E1B4B" />
+            <polygon points="22,28 26,28 24,31" fill="#1E1B4B" />
+          </svg>
+        </span>
+        <span class="brand-text">Sunny<span>Paws</span></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#crew">The Crew</a></li>
+        <li><a href="#comic">Mini Comic</a></li>
+        <li><a href="#studio">Toon Studio</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between day and night sky">
+          <span class="theme-icon" id="themeIcon">☀️</span>
+          <span class="theme-label" id="themeLabel">Sunny Day</span>
+        </button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="pill-tag">✨ Welcome to Toon Meadow!</div>
+        <h1>
+          A Little World of
+          <span class="highlight-word">Happy</span>
+          Cartoons!
+        </h1>
+        <p class="hero-subtitle">
+          Meet Pebble the Fox, Pip the Sprout Bunny, and Bloop the Sky Blob. Poke the characters,
+          remix today’s comic strip, and dress up your own mini toon!
+        </p>
+        <div class="hero-cta">
+          <a href="#studio" class="btn btn-primary">🎨 Play Toon Studio</a>
+          <a href="#crew" class="btn btn-secondary">🐾 Meet the Crew</a>
+        </div>
+        <div class="hero-stats">
+          <div class="mini-stat">
+            <strong>100%</strong>
+            <span>Hand-drawn SVGs</span>
+          </div>
+          <div class="mini-stat">
+            <strong>4</strong>
+            <span>Goofy Friends</span>
+          </div>
+          <div class="mini-stat">
+            <strong>∞</strong>
+            <span>Good Vibes</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Hero Diorama -->
+      <div class="hero-stage-wrap">
+        <div class="hero-stage" id="heroStage">
+          <div class="speech-bubble" id="heroSpeech" role="status" aria-live="polite">
+            Hi friend! Click us to say hello! 🌟
+          </div>
+
+          <svg viewBox="0 0 520 400" class="hero-svg" role="img" aria-label="Cartoon meadow scene with Pebble the fox, Pip the bunny, and Bloop the sky cloud">
+            <defs>
+              <pattern id="polka" width="24" height="24" patternUnits="userSpaceOnUse">
+                <circle cx="12" cy="12" r="2.2" fill="#1E1B4B" opacity="0.06" />
+              </pattern>
+            </defs>
+
+            <!-- Background Pattern & Rainbow -->
+            <rect width="520" height="400" rx="28" fill="var(--stage-sky)" />
+            <rect width="520" height="400" rx="28" fill="url(#polka)" />
+
+            <!-- Soft Rainbow Arc -->
+            <path d="M90 310 A170 170 0 0 1 430 310" fill="none" stroke="#FF6B6B" stroke-width="14" opacity="0.5" stroke-linecap="round" />
+            <path d="M104 310 A156 156 0 0 1 416 310" fill="none" stroke="#FFD166" stroke-width="14" opacity="0.6" stroke-linecap="round" />
+            <path d="M118 310 A142 142 0 0 1 402 310" fill="none" stroke="#06D6A0" stroke-width="14" opacity="0.55" stroke-linecap="round" />
+            <path d="M132 310 A128 128 0 0 1 388 310" fill="none" stroke="#4CC9F0" stroke-width="14" opacity="0.55" stroke-linecap="round" />
+
+            <!-- Rolling Hills -->
+            <path d="M0 305 Q140 245 280 295 T520 285 L520 400 L0 400 Z" fill="#80ED99" stroke="#1E1B4B" stroke-width="4" />
+            <path d="M0 335 Q180 290 340 335 T520 325 L520 400 L0 400 Z" fill="#57CC99" stroke="#1E1B4B" stroke-width="4" />
+
+            <!-- Little Cartoon Flowers -->
+            <g class="flower" transform="translate(65,332)">
+              <line x1="0" y1="0" x2="0" y2="24" stroke="#1E1B4B" stroke-width="3" />
+              <circle cx="0" cy="-7" r="6" fill="#FF8FA3" stroke="#1E1B4B" stroke-width="2.5" />
+              <circle cx="-7" cy="0" r="6" fill="#FF8FA3" stroke="#1E1B4B" stroke-width="2.5" />
+              <circle cx="7" cy="0" r="6" fill="#FF8FA3" stroke="#1E1B4B" stroke-width="2.5" />
+              <circle cx="0" cy="7" r="6" fill="#FF8FA3" stroke="#1E1B4B" stroke-width="2.5" />
+              <circle cx="0" cy="0" r="5" fill="#FFD166" stroke="#1E1B4B" stroke-width="2.5" />
+            </g>
+            <g class="flower" transform="translate(450,342)">
+              <line x1="0" y1="0" x2="0" y2="22" stroke="#1E1B4B" stroke-width="3" />
+              <circle cx="0" cy="-6" r="5.5" fill="#A0C4FF" stroke="#1E1B4B" stroke-width="2.5" />
+              <circle cx="-6" cy="0" r="5.5" fill="#A0C4FF" stroke="#1E1B4B" stroke-width="2.5" />
+              <circle cx="6" cy="0" r="5.5" fill="#A0C4FF" stroke="#1E1B4B" stroke-width="2.5" />
+              <circle cx="0" cy="6" r="5.5" fill="#A0C4FF" stroke="#1E1B4B" stroke-width="2.5" />
+              <circle cx="0" cy="0" r="4.5" fill="#FFD166" stroke="#1E1B4B" stroke-width="2.5" />
+            </g>
+
+            <!-- Character 1: Bloop the Floating Jelly Cloud -->
+            <g class="hero-char char-bloop" data-name="Bloop" data-quote="Wheee! I'm 90% fluff and 10% blueberry jam! ☁️" tabindex="0" role="button" aria-label="Bloop the floating cloud">
+              <path
+                d="M88 128 C66 128 54 110 64 93 C61 72 82 58 102 66 C115 48 148 54 152 78 C170 80 176 105 162 119 C155 127 142 128 128 128 Z"
+                fill="#A8E6FF"
+                stroke="#1E1B4B"
+                stroke-width="4"
+                stroke-linejoin="round"
+              />
+              <circle cx="101" cy="96" r="4" fill="#1E1B4B" class="blink-eye" />
+              <circle cx="129" cy="96" r="4" fill="#1E1B4B" class="blink-eye" />
+              <circle cx="92" cy="104" r="4.5" fill="#FF8FA3" opacity="0.75" />
+              <circle cx="138" cy="104" r="4.5" fill="#FF8FA3" opacity="0.75" />
+              <path d="M109 104 Q115 112 121 104" fill="none" stroke="#1E1B4B" stroke-width="3" stroke-linecap="round" />
+            </g>
+
+            <!-- Character 2: Pebble the Curious Fox (Center) -->
+            <g class="hero-char char-pebble" data-name="Pebble" data-quote="Hey there! Want to go hunt for cinnamon cookies? 🦊🍪" tabindex="0" role="button" aria-label="Pebble the fox">
+              <!-- Ground shadow -->
+              <ellipse cx="262" cy="348" rx="64" ry="12" fill="#1E1B4B" opacity="0.16" />
+              <!-- Fluffy Tail -->
+              <path
+                d="M210 308 C158 310 144 260 174 236 C195 220 218 242 222 280 Z"
+                fill="#FF7B54"
+                stroke="#1E1B4B"
+                stroke-width="4"
+                stroke-linejoin="round"
+              />
+              <path d="M168 246 C158 258 160 278 176 286 C182 268 184 252 168 246 Z" fill="#FFF4E6" stroke="#1E1B4B" stroke-width="3" stroke-linejoin="round" />
+              <!-- Body -->
+              <rect x="218" y="246" width="88" height="92" rx="40" fill="#FF8A5B" stroke="#1E1B4B" stroke-width="4" />
+              <ellipse cx="262" cy="296" rx="26" ry="34" fill="#FFF4E6" stroke="#1E1B4B" stroke-width="3" />
+              <!-- Cute Paws -->
+              <ellipse cx="236" cy="336" rx="15" ry="10" fill="#FF8A5B" stroke="#1E1B4B" stroke-width="4" />
+              <ellipse cx="288" cy="336" rx="15" ry="10" fill="#FF8A5B" stroke="#1E1B4B" stroke-width="4" />
+              <!-- Waving Arm -->
+              <path d="M300 264 C328 246 336 226 322 216 C310 208 296 228 292 250" fill="#FF8A5B" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="pebble-arm" />
+              <path d="M222 268 C202 282 204 300 218 298" fill="#FF8A5B" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round" />
+              <!-- Scarf -->
+              <path d="M226 248 Q262 264 298 248 Q296 266 262 272 Q228 266 226 248 Z" fill="#4CC9F0" stroke="#1E1B4B" stroke-width="3.5" />
+              <!-- Ears -->
+              <polygon points="212,188 214,132 248,164" fill="#FF7B54" stroke="#1E1B4B" stroke-width="4" stroke-linejoin="round" />
+              <polygon points="220,176 221,148 240,164" fill="#FFD6BA" />
+              <polygon points="312,188 310,132 276,164" fill="#FF7B54" stroke="#1E1B4B" stroke-width="4" stroke-linejoin="round" />
+              <polygon points="304,176 303,148 284,164" fill="#FFD6BA" />
+              <!-- Head -->
+              <ellipse cx="262" cy="204" rx="56" ry="48" fill="#FF8A5B" stroke="#1E1B4B" stroke-width="4" />
+              <!-- Cheek fur -->
+              <path d="M208 212 Q232 214 242 232 Q262 248 282 232 Q292 214 316 212 Q308 248 262 252 Q216 248 208 212 Z" fill="#FFF4E6" stroke="#1E1B4B" stroke-width="3" stroke-linejoin="round" />
+              <!-- Eyes with tracking pupils -->
+              <g class="track-eyes">
+                <circle cx="240" cy="198" r="9.5" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="3" />
+                <circle cx="242" cy="198" r="5" fill="#1E1B4B" class="pupil" />
+                <circle cx="244" cy="195" r="2" fill="#FFFFFF" />
+                <circle cx="284" cy="198" r="9.5" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="3" />
+                <circle cx="286" cy="198" r="5" fill="#1E1B4B" class="pupil" />
+                <circle cx="288" cy="195" r="2" fill="#FFFFFF" />
+              </g>
+              <!-- Blush, Nose & Smile -->
+              <ellipse cx="226" cy="214" rx="7" ry="4" fill="#FF6B6B" opacity="0.55" />
+              <ellipse cx="298" cy="214" rx="7" ry="4" fill="#FF6B6B" opacity="0.55" />
+              <polygon points="256,214 268,214 262,222" fill="#1E1B4B" stroke="#1E1B4B" stroke-width="2" stroke-linejoin="round" />
+              <path d="M251 226 Q262 235 273 226" fill="none" stroke="#1E1B4B" stroke-width="3.5" stroke-linecap="round" />
+            </g>
+
+            <!-- Character 3: Pip the Sprout Bunny (Right) -->
+            <g class="hero-char char-pip" data-name="Pip" data-quote="Boing boing! Did someone say fresh strawberries?! 🐰🍓" tabindex="0" role="button" aria-label="Pip the bunny">
+              <ellipse cx="404" cy="346" rx="42" ry="9" fill="#1E1B4B" opacity="0.16" />
+              <!-- Bunny Ears -->
+              <ellipse cx="388" cy="200" rx="12" ry="34" transform="rotate(-10 388 200)" fill="#FFFDF9" stroke="#1E1B4B" stroke-width="4" />
+              <ellipse cx="388" cy="202" rx="6" ry="22" transform="rotate(-10 388 202)" fill="#FFB5C2" />
+              <ellipse cx="420" cy="200" rx="12" ry="34" transform="rotate(10 420 200)" fill="#FFFDF9" stroke="#1E1B4B" stroke-width="4" />
+              <ellipse cx="420" cy="202" rx="6" ry="22" transform="rotate(10 420 202)" fill="#FFB5C2" />
+              <!-- Little Green Sprout -->
+              <path d="M404 224 Q404 205 416 198" fill="none" stroke="#1E1B4B" stroke-width="3" stroke-linecap="round" />
+              <ellipse cx="419" cy="197" rx="8" ry="5" transform="rotate(-20 419 197)" fill="#06D6A0" stroke="#1E1B4B" stroke-width="2.5" />
+              <!-- Body -->
+              <ellipse cx="404" cy="308" rx="34" ry="36" fill="#FFFDF9" stroke="#1E1B4B" stroke-width="4" />
+              <ellipse cx="404" cy="314" rx="18" ry="22" fill="#FFE5EC" />
+              <!-- Head -->
+              <ellipse cx="404" cy="256" rx="40" ry="34" fill="#FFFDF9" stroke="#1E1B4B" stroke-width="4" />
+              <circle cx="389" cy="254" r="4.5" fill="#1E1B4B" class="blink-eye" />
+              <circle cx="419" cy="254" r="4.5" fill="#1E1B4B" class="blink-eye" />
+              <circle cx="380" cy="264" r="5" fill="#FF8FA3" opacity="0.7" />
+              <circle cx="428" cy="264" r="5" fill="#FF8FA3" opacity="0.7" />
+              <ellipse cx="404" cy="261" rx="4" ry="2.8" fill="#FF6B6B" />
+              <path d="M396 268 Q404 275 412 268" fill="none" stroke="#1E1B4B" stroke-width="3" stroke-linecap="round" />
+              <!-- Feet -->
+              <ellipse cx="386" cy="340" rx="12" ry="8" fill="#FFFDF9" stroke="#1E1B4B" stroke-width="3.5" />
+              <ellipse cx="422" cy="340" rx="12" ry="8" fill="#FFFDF9" stroke="#1E1B4B" stroke-width="3.5" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meet the Crew Section -->
+    <section id="crew" class="section container">
+      <div class="section-heading">
+        <span class="pill-tag">🌈 Character Encyclopedia</span>
+        <h2>Meet the SunnyPaws Crew</h2>
+        <p>Every friend has a special talent. Tap <strong>Boop!</strong> to hear what they’re thinking!</p>
+      </div>
+
+      <div class="crew-grid">
+        <!-- Card 1: Pebble -->
+        <article class="char-card" style="--card-accent: #FF8A5B">
+          <div class="char-avatar">
+            <svg viewBox="0 0 140 140" width="120" height="120" aria-hidden="true">
+              <circle cx="70" cy="70" r="58" fill="#FFE8D6" stroke="#1E1B4B" stroke-width="3.5" />
+              <polygon points="28,55 34,20 58,42" fill="#FF7B54" stroke="#1E1B4B" stroke-width="3.5" stroke-linejoin="round" />
+              <polygon points="112,55 106,20 82,42" fill="#FF7B54" stroke="#1E1B4B" stroke-width="3.5" stroke-linejoin="round" />
+              <ellipse cx="70" cy="78" rx="40" ry="34" fill="#FF8A5B" stroke="#1E1B4B" stroke-width="3.5" />
+              <path d="M32 82 Q52 84 60 98 Q70 108 80 98 Q88 84 108 82 Q100 110 70 112 Q40 110 32 82 Z" fill="#FFF4E6" stroke="#1E1B4B" stroke-width="2.5" />
+              <circle cx="54" cy="74" r="4.5" fill="#1E1B4B" />
+              <circle cx="86" cy="74" r="4.5" fill="#1E1B4B" />
+              <polygon points="65,86 75,86 70,92" fill="#1E1B4B" />
+              <path d="M62 96 Q70 102 78 96" fill="none" stroke="#1E1B4B" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="char-meta">
+            <span class="role-badge">Chief Explorer</span>
+            <h3>Pebble the Fox</h3>
+            <p>Never leaves home without his blue scarf and a pocket full of butterscotch crumbs.</p>
+          </div>
+          <div class="stat-bars">
+            <div class="stat-row"><span>Curiosity</span><div class="bar"><i style="width: 95%"></i></div></div>
+            <div class="stat-row"><span>Nap Skill</span><div class="bar"><i style="width: 72%"></i></div></div>
+          </div>
+          <div class="char-quote" aria-live="polite"></div>
+          <button class="btn btn-boop" type="button" data-char="pebble">✨ Boop Pebble!</button>
+        </article>
+
+        <!-- Card 2: Pip -->
+        <article class="char-card" style="--card-accent: #06D6A0">
+          <div class="char-avatar">
+            <svg viewBox="0 0 140 140" width="120" height="120" aria-hidden="true">
+              <circle cx="70" cy="70" r="58" fill="#D8F3DC" stroke="#1E1B4B" stroke-width="3.5" />
+              <ellipse cx="52" cy="40" rx="10" ry="26" transform="rotate(-10 52 40)" fill="#FFFDF9" stroke="#1E1B4B" stroke-width="3.5" />
+              <ellipse cx="52" cy="42" rx="5" ry="16" transform="rotate(-10 52 42)" fill="#FFB5C2" />
+              <ellipse cx="88" cy="40" rx="10" ry="26" transform="rotate(10 88 40)" fill="#FFFDF9" stroke="#1E1B4B" stroke-width="3.5" />
+              <ellipse cx="88" cy="42" rx="5" ry="16" transform="rotate(10 88 42)" fill="#FFB5C2" />
+              <ellipse cx="70" cy="84" rx="38" ry="32" fill="#FFFDF9" stroke="#1E1B4B" stroke-width="3.5" />
+              <circle cx="56" cy="82" r="4.5" fill="#1E1B4B" />
+              <circle cx="84" cy="82" r="4.5" fill="#1E1B4B" />
+              <circle cx="46" cy="91" r="5" fill="#FF8FA3" opacity="0.7" />
+              <circle cx="94" cy="91" r="5" fill="#FF8FA3" opacity="0.7" />
+              <ellipse cx="70" cy="89" rx="4" ry="2.8" fill="#FF6B6B" />
+              <path d="M62 96 Q70 103 78 96" fill="none" stroke="#1E1B4B" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="char-meta">
+            <span class="role-badge">Garden Jumper</span>
+            <h3>Pip the Bunny</h3>
+            <p>Grows tiny lucky sprouts on her head whenever she hears cheerful music.</p>
+          </div>
+          <div class="stat-bars">
+            <div class="stat-row"><span>Bounce</span><div class="bar"><i style="width: 98%"></i></div></div>
+            <div class="stat-row"><span>Snack Radar</span><div class="bar"><i style="width: 88%"></i></div></div>
+          </div>
+          <div class="char-quote" aria-live="polite"></div>
+          <button class="btn btn-boop" type="button" data-char="pip">🍓 Boop Pip!</button>
+        </article>
+
+        <!-- Card 3: Bloop -->
+        <article class="char-card" style="--card-accent: #4CC9F0">
+          <div class="char-avatar">
+            <svg viewBox="0 0 140 140" width="120" height="120" aria-hidden="true">
+              <circle cx="70" cy="70" r="58" fill="#E0F7FA" stroke="#1E1B4B" stroke-width="3.5" />
+              <path
+                d="M34 94 C18 94 14 75 26 64 C24 44 45 34 62 44 C72 26 102 32 104 54 C120 56 124 80 110 91 C104 95 94 94 82 94 Z"
+                fill="#80DEEA"
+                stroke="#1E1B4B"
+                stroke-width="3.5"
+                stroke-linejoin="round"
+              />
+              <circle cx="56" cy="70" r="4.2" fill="#1E1B4B" />
+              <circle cx="82" cy="70" r="4.2" fill="#1E1B4B" />
+              <circle cx="47" cy="78" r="4.5" fill="#FF8FA3" opacity="0.7" />
+              <circle cx="91" cy="78" r="4.5" fill="#FF8FA3" opacity="0.7" />
+              <path d="M62 78 Q69 86 76 78" fill="none" stroke="#1E1B4B" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="char-meta">
+            <span class="role-badge">Weather Wizard</span>
+            <h3>Bloop the Cloud</h3>
+            <p>Rains sparkling rainbow sprinkles whenever everyone tells a really bad pun.</p>
+          </div>
+          <div class="stat-bars">
+            <div class="stat-row"><span>Fluffiness</span><div class="bar"><i style="width: 100%"></i></div></div>
+            <div class="stat-row"><span>Gravity</span><div class="bar"><i style="width: 15%"></i></div></div>
+          </div>
+          <div class="char-quote" aria-live="polite"></div>
+          <button class="btn btn-boop" type="button" data-char="bloop">☁️ Boop Bloop!</button>
+        </article>
+
+        <!-- Card 4: Mochi -->
+        <article class="char-card" style="--card-accent: #FFD166">
+          <div class="char-avatar">
+            <svg viewBox="0 0 140 140" width="120" height="120" aria-hidden="true">
+              <circle cx="70" cy="70" r="58" fill="#FFF3B0" stroke="#1E1B4B" stroke-width="3.5" />
+              <!-- Cat ears -->
+              <polygon points="34,54 40,26 60,44" fill="#FFD166" stroke="#1E1B4B" stroke-width="3.5" stroke-linejoin="round" />
+              <polygon points="106,54 100,26 80,44" fill="#FFD166" stroke="#1E1B4B" stroke-width="3.5" stroke-linejoin="round" />
+              <!-- Round Chonk Head -->
+              <ellipse cx="70" cy="78" rx="40" ry="34" fill="#FFE066" stroke="#1E1B4B" stroke-width="3.5" />
+              <!-- Forehead stripes -->
+              <line x1="70" y1="45" x2="70" y2="56" stroke="#F4A261" stroke-width="4" stroke-linecap="round" />
+              <line x1="61" y1="48" x2="63" y2="56" stroke="#F4A261" stroke-width="3.5" stroke-linecap="round" />
+              <line x1="79" y1="48" x2="77" y2="56" stroke="#F4A261" stroke-width="3.5" stroke-linecap="round" />
+              <!-- Starry eyes -->
+              <circle cx="54" cy="76" r="5" fill="#1E1B4B" />
+              <circle cx="55.5" cy="74" r="1.8" fill="#FFFFFF" />
+              <circle cx="86" cy="76" r="5" fill="#1E1B4B" />
+              <circle cx="87.5" cy="74" r="1.8" fill="#FFFFFF" />
+              <!-- Whiskers -->
+              <line x1="25" y1="78" x2="40" y2="80" stroke="#1E1B4B" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="25" y1="86" x2="40" y2="85" stroke="#1E1B4B" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="115" y1="78" x2="100" y2="80" stroke="#1E1B4B" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="115" y1="86" x2="100" y2="85" stroke="#1E1B4B" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M63 87 Q67 93 70 88 Q73 93 77 87" fill="none" stroke="#1E1B4B" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="char-meta">
+            <span class="role-badge">Snack Captain</span>
+            <h3>Mochi the Cat</h3>
+            <p>Has a PhD in pancake stacking and always knows when the toaster pops.</p>
+          </div>
+          <div class="stat-bars">
+            <div class="stat-row"><span>Purr Volume</span><div class="bar"><i style="width: 92%"></i></div></div>
+            <div class="stat-row"><span>Zoomies</span><div class="bar"><i style="width: 84%"></i></div></div>
+          </div>
+          <div class="char-quote" aria-live="polite"></div>
+          <button class="btn btn-boop" type="button" data-char="mochi">🥞 Boop Mochi!</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Mini Comic Strip -->
+    <section id="comic" class="section container">
+      <div class="section-heading">
+        <span class="pill-tag">💬 Sunday Funny</span>
+        <h2>The Great Cookie Mystery</h2>
+        <p>Read the 3-panel cartoon strip — and hit <strong>Remix Ending</strong> for a surprise twist!</p>
+      </div>
+
+      <div class="comic-strip">
+        <!-- Panel 1 -->
+        <div class="comic-panel">
+          <span class="panel-num">1</span>
+          <div class="comic-caption">9:00 AM — Kitchen Table</div>
+          <div class="comic-bubble">
+            “WHOA! Who ate all the chocolate chip cookies?!”
+          </div>
+          <svg viewBox="0 0 220 150" class="panel-svg" aria-label="Pebble looking shocked at an empty plate">
+            <rect width="220" height="150" rx="14" fill="#FFF1D0" />
+            <!-- Table & Empty Plate -->
+            <rect x="0" y="114" width="220" height="36" fill="#F4A261" stroke="#1E1B4B" stroke-width="3" />
+            <ellipse cx="145" cy="116" rx="34" ry="9" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="3" />
+            <circle cx="136" cy="115" r="2" fill="#6D4C41" />
+            <circle cx="152" cy="117" r="2.2" fill="#6D4C41" />
+            <circle cx="146" cy="113" r="1.5" fill="#6D4C41" />
+            <!-- Shocked Pebble -->
+            <polygon points="48,66 52,40 70,56" fill="#FF7B54" stroke="#1E1B4B" stroke-width="3" />
+            <polygon points="94,66 90,40 72,56" fill="#FF7B54" stroke="#1E1B4B" stroke-width="3" />
+            <ellipse cx="71" cy="84" rx="28" ry="24" fill="#FF8A5B" stroke="#1E1B4B" stroke-width="3" />
+            <circle cx="60" cy="79" r="5" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="2.5" />
+            <circle cx="60" cy="79" r="2" fill="#1E1B4B" />
+            <circle cx="82" cy="79" r="5" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="2.5" />
+            <circle cx="82" cy="79" r="2" fill="#1E1B4B" />
+            <ellipse cx="71" cy="95" rx="5" ry="6.5" fill="#1E1B4B" />
+            <text x="145" y="92" font-size="22" font-family="Fredoka, sans-serif" font-weight="700" fill="#FF6B6B">?!</text>
+          </svg>
+        </div>
+
+        <!-- Panel 2 -->
+        <div class="comic-panel">
+          <span class="panel-num">2</span>
+          <div class="comic-caption">9:02 AM — Suspicious Clues</div>
+          <div class="comic-bubble">
+            “Hmm... tiny footprints leading straight to the beanbag!”
+          </div>
+          <svg viewBox="0 0 220 150" class="panel-svg" aria-label="Pip inspecting cookie crumbs with a magnifying glass">
+            <rect width="220" height="150" rx="14" fill="#E0FBF7" />
+            <rect x="0" y="114" width="220" height="36" fill="#A8E6CF" stroke="#1E1B4B" stroke-width="3" />
+            <!-- Crumb trail -->
+            <circle cx="48" cy="126" r="4" fill="#8D5524" />
+            <circle cx="76" cy="130" r="3" fill="#8D5524" />
+            <circle cx="104" cy="124" r="4" fill="#8D5524" />
+            <!-- Pip with magnifying glass -->
+            <ellipse cx="144" cy="52" rx="7" ry="18" transform="rotate(-10 144 52)" fill="#FFFDF9" stroke="#1E1B4B" stroke-width="3" />
+            <ellipse cx="164" cy="52" rx="7" ry="18" transform="rotate(10 164 52)" fill="#FFFDF9" stroke="#1E1B4B" stroke-width="3" />
+            <ellipse cx="154" cy="86" rx="25" ry="22" fill="#FFFDF9" stroke="#1E1B4B" stroke-width="3" />
+            <circle cx="145" cy="84" r="3" fill="#1E1B4B" />
+            <circle cx="163" cy="84" r="3" fill="#1E1B4B" />
+            <path d="M148 94 Q154 98 160 94" fill="none" stroke="#1E1B4B" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Magnifying glass -->
+            <line x1="126" y1="98" x2="108" y2="112" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round" />
+            <circle cx="96" cy="116" r="15" fill="#BEE9E8" stroke="#1E1B4B" stroke-width="3.5" />
+          </svg>
+        </div>
+
+        <!-- Panel 3 (Dynamic Ending!) -->
+        <div class="comic-panel comic-ending">
+          <span class="panel-num">3</span>
+          <div class="comic-caption" id="endingCaption">9:05 AM — The Culprit!</div>
+          <div class="comic-bubble" id="endingBubble">
+            “I wasn't eating them... I was keeping them safe inside my tummy!”
+          </div>
+          <svg viewBox="0 0 220 150" class="panel-svg" id="endingSvg" aria-label="Cartoon comic panel 3 ending">
+            <rect width="220" height="150" rx="14" fill="#FFE5EC" />
+            <ellipse cx="110" cy="126" rx="72" ry="18" fill="#9B5DE5" stroke="#1E1B4B" stroke-width="3" />
+            <!-- Mochi surrounded by crumbs -->
+            <polygon points="82,58 86,34 102,48" fill="#FFD166" stroke="#1E1B4B" stroke-width="3" />
+            <polygon points="138,58 134,34 118,48" fill="#FFD166" stroke="#1E1B4B" stroke-width="3" />
+            <ellipse cx="110" cy="80" rx="34" ry="28" fill="#FFE066" stroke="#1E1B4B" stroke-width="3" />
+            <path d="M92 76 Q98 70 104 76" fill="none" stroke="#1E1B4B" stroke-width="3" stroke-linecap="round" />
+            <path d="M116 76 Q122 70 128 76" fill="none" stroke="#1E1B4B" stroke-width="3" stroke-linecap="round" />
+            <circle cx="110" cy="88" r="6" fill="#FF6B6B" stroke="#1E1B4B" stroke-width="2.5" />
+            <circle cx="144" cy="96" r="10" fill="#D4A373" stroke="#1E1B4B" stroke-width="2.5" />
+            <circle cx="141" cy="94" r="2" fill="#5C3A21" />
+            <circle cx="147" cy="98" r="2" fill="#5C3A21" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="comic-controls">
+        <button class="btn btn-primary" id="remixComicBtn" type="button">🎲 Remix Ending!</button>
+      </div>
+    </section>
+
+    <!-- Interactive Toon Studio -->
+    <section id="studio" class="section container">
+      <div class="section-heading">
+        <span class="pill-tag">🎨 Dress-Up &amp; Mood Lab</span>
+        <h2>Interactive Toon Studio</h2>
+        <p>Customize Pebble’s mood, outfit accessory, and backdrop — then throw a confetti party!</p>
+      </div>
+
+      <div class="studio-box">
+        <div class="studio-preview" id="studioPreview">
+          <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+          <svg viewBox="0 0 360 320" class="studio-svg" role="img" aria-label="Customized cartoon character preview">
+            <!-- Dynamic Background -->
+            <rect id="studioBgRect" width="360" height="320" fill="#B8F2E6" />
+            <!-- Backdrop decor -->
+            <g id="backdropDecor">
+              <circle cx="62" cy="58" r="24" fill="#FFD166" stroke="#1E1B4B" stroke-width="3.5" />
+              <path d="M0 245 Q90 215 180 245 T360 235 L360 320 L0 320 Z" fill="#80ED99" stroke="#1E1B4B" stroke-width="3.5" />
+            </g>
+
+            <!-- Studio Character -->
+            <g id="studioChar" class="studio-char">
+              <ellipse cx="180" cy="272" rx="58" ry="11" fill="#1E1B4B" opacity="0.18" />
+              <!-- Tail -->
+              <path d="M132 234 C86 236 74 190 100 168 C120 152 140 176 144 212 Z" fill="#FF7B54" stroke="#1E1B4B" stroke-width="4" stroke-linejoin="round" />
+              <path d="M96 177 C86 188 89 208 103 214 C109 197 110 182 96 177 Z" fill="#FFF4E6" stroke="#1E1B4B" stroke-width="3" />
+              <!-- Body -->
+              <rect x="138" y="176" width="84" height="86" rx="38" fill="#FF8A5B" stroke="#1E1B4B" stroke-width="4" />
+              <ellipse cx="180" cy="224" rx="24" ry="30" fill="#FFF4E6" stroke="#1E1B4B" stroke-width="3" />
+              <ellipse cx="155" cy="260" rx="14" ry="9" fill="#FF8A5B" stroke="#1E1B4B" stroke-width="4" />
+              <ellipse cx="205" cy="260" rx="14" ry="9" fill="#FF8A5B" stroke="#1E1B4B" stroke-width="4" />
+
+              <!-- Ears -->
+              <polygon points="132,126 134,74 166,104" fill="#FF7B54" stroke="#1E1B4B" stroke-width="4" stroke-linejoin="round" />
+              <polygon points="140,114 141,89 158,104" fill="#FFD6BA" />
+              <polygon points="228,126 226,74 194,104" fill="#FF7B54" stroke="#1E1B4B" stroke-width="4" stroke-linejoin="round" />
+              <polygon points="220,114 219,89 202,104" fill="#FFD6BA" />
+
+              <!-- Head -->
+              <ellipse cx="180" cy="142" rx="54" ry="46" fill="#FF8A5B" stroke="#1E1B4B" stroke-width="4" />
+              <path d="M128 148 Q152 150 161 168 Q180 182 199 168 Q208 150 232 148 Q224 184 180 188 Q136 184 128 148 Z" fill="#FFF4E6" stroke="#1E1B4B" stroke-width="3" stroke-linejoin="round" />
+
+              <!-- Mood Eyes & Mouth (Swapped by JS) -->
+              <g id="moodFace">
+                <circle cx="158" cy="136" r="8" fill="#1E1B4B" />
+                <circle cx="160" cy="133" r="2.8" fill="#FFFFFF" />
+                <circle cx="202" cy="136" r="8" fill="#1E1B4B" />
+                <circle cx="204" cy="133" r="2.8" fill="#FFFFFF" />
+                <path d="M168 164 Q180 174 192 164" fill="none" stroke="#1E1B4B" stroke-width="3.5" stroke-linecap="round" />
+              </g>
+
+              <!-- Blush & Nose -->
+              <ellipse cx="144" cy="152" rx="7" ry="4" fill="#FF6B6B" opacity="0.55" />
+              <ellipse cx="216" cy="152" rx="7" ry="4" fill="#FF6B6B" opacity="0.55" />
+              <polygon points="174,152 186,152 180,160" fill="#1E1B4B" />
+
+              <!-- Accessory Layer -->
+              <g id="accessoryLayer"></g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="studio-controls">
+          <div class="control-group">
+            <h3>1. Choose Mood</h3>
+            <div class="chip-row" id="moodChips">
+              <button class="chip active" type="button" data-mood="happy">😄 Happy</button>
+              <button class="chip" type="button" data-mood="starry">🤩 Starry-Eyed</button>
+              <button class="chip" type="button" data-mood="cheeky">😜 Cheeky</button>
+              <button class="chip" type="button" data-mood="sleepy">😴 Cozy</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <h3>2. Pick Accessory</h3>
+            <div class="chip-row" id="accessoryChips">
+              <button class="chip active" type="button" data-acc="none">✨ None</button>
+              <button class="chip" type="button" data-acc="shades">🕶️ Cool Shades</button>
+              <button class="chip" type="button" data-acc="crown">👑 Royal Crown</button>
+              <button class="chip" type="button" data-acc="party">🎉 Party Hat</button>
+              <button class="chip" type="button" data-acc="bowtie">🎀 Dapper Bow</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <h3>3. Pick Scenery</h3>
+            <div class="chip-row" id="sceneChips">
+              <button class="chip active" type="button" data-scene="meadow">🌿 Meadow</button>
+              <button class="chip" type="button" data-scene="candy">🍭 Candy Sky</button>
+              <button class="chip" type="button" data-scene="space">🚀 Outer Space</button>
+            </div>
+          </div>
+
+          <div class="studio-actions">
+            <button class="btn btn-primary" id="confettiBtn" type="button">🎊 Pop Confetti!</button>
+            <button class="btn btn-secondary" id="randomizeBtn" type="button">🎲 Surprise Me</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">Sunny<span>Paws</span></span>
+        <p>Handcrafted cartoon smiles, built with pure HTML, CSS &amp; SVG magic.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#top">Back to Top ↑</a>
+        <a href="#crew">Crew</a>
+        <a href="#comic">Comic</a>
+        <a href="#studio">Studio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
